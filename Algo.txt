@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Analyse Phrase</title>
+</head>
+<body>
+  <pre>
+ALGORITHM Analyse_Phrase
+VAR
+    c : CHAR;
+    longueur : INTEGER;
+    nb_mots : INTEGER;
+    nb_voyelles : INTEGER;
+BEGIN
+    longueur := 0;
+    nb_mots := 1;
+    nb_voyelles := 0;
+
+    Write("Entrez une phrase se terminant par un point :");
+
+    REPEAT
+        Read(c);
+        longueur := longueur + 1;
+
+        IF (c = ' ') THEN
+            nb_mots := nb_mots + 1;
+        END_IF;
+
+        IF (c = 'a' OR c = 'e' OR c = 'i' OR c = 'o' OR c = 'u' OR c = 'y' OR
+            c = 'A' OR c = 'E' OR c = 'I' OR c = 'O' OR c = 'U' OR c = 'Y') THEN
+            nb_voyelles := nb_voyelles + 1;
+        END_IF;
+    UNTIL (c = '.');
+
+    Write("Longueur de la phrase : ", longueur);
+    Write("Nombre de mots : ", nb_mots);
+    Write("Nombre de voyelles : ", nb_voyelles);
+END
+  </pre>
+</body>
+</html>
